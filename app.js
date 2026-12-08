@@ -6,7 +6,11 @@ require('dotenv').config(); // load .env variables
 const cors = require('cors');
 const admin = require("firebase-admin");
 // const serviceAccount = require("./init/serviceAccountKey.json");
-const serviceAccount = require("../init/serviceAccountKey.json");
+//const serviceAccount = require("./init/serviceAccountKey.json");
+const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH
+    || "./init/serviceAccountKey.json";
+
+const serviceAccount = require(serviceAccountPath);
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
@@ -366,6 +370,10 @@ app.post("/user/delete-account", async (req, res) => {
 });
 
 // ===== Start Server =====
-app.listen(PORT, () => {
+// app.listen(PORT, () => {
+//   console.log(`Server running on port ${PORT}`);
+// });
+
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
 });
